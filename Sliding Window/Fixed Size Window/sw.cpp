@@ -9,17 +9,19 @@ s4. slide window
 long maximumSumSubarray(int k, vector<int> &arr , int n){
     int i = 0, j = 0;
     long sum = 0, maxi = 0;
-    while(j < n){ // window breaking cond
+    while(j < n){
         // calculation
         sum += arr[j];
         if(j-i+1 < k){
+            // note that we are not doing any calculations here, just moving the pointer
             j++;  
         } 
         else if(j-i+1 == k){
-            // ans from calc
+            // validity check and ans calculations
             maxi = max(maxi, sum);
+            
             // moving window
-            sum -= arr[i];
+            sum -= arr[i]; // removing the calculations for i index
             i++; j++;
         }
     }
